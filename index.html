@@ -69,7 +69,7 @@ main{max-width:1240px;margin:auto;padding:16px max(4vw,16px) 110px;display:grid;
 .d.aw.today{box-shadow:inset 0 0 0 2px var(--ink),inset 0 -6px 0 var(--sky)}
 .card.away{background:light-dark(#e6f1fc,#14263a);border-color:var(--sky)}
 .sw.aw{box-shadow:inset 0 -4px 0 var(--sky)}
-.seg.tri{grid-template-columns:repeat(3,1fr)}
+.seg.tri{grid-template-columns:repeat(3,1fr)}.nob .seg.tri{grid-template-columns:1fr 1fr}
 .sw.we{background:light-dark(#eaf3fd,#182436)}.sw.hol{background:light-dark(#fde8e6,#3a1a1c)}
 .d.out{opacity:.35}
 .d.past{opacity:.55}
@@ -188,6 +188,13 @@ body.babi{font-size:19px}
 }
 @media(prefers-reduced-motion:no-preference){.d,.card{transition:background .2s,transform .15s}.d:active{transform:scale(.95)}}
 /* --- samostatná appka --- */
+.next h3{font-size:20px}
+.next li button{display:grid!important;gap:2px}
+.next li b{font:900 22px/1.15 Nunito,sans-serif}
+.next li small{color:var(--mute);font-size:15px;margin:0}
+.nxd{font-weight:800}.nxn{color:var(--mute);font-size:15px}
+.pill.rp{background:var(--sunbg);border-color:var(--sun)}
+.card.need.no .t{text-decoration:none}
 .gate{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto}
 body.gated{overflow:hidden}
 .gbox{max-width:520px;margin:0 auto;padding:24px max(4vw,16px) 48px;display:grid;gap:14px}
@@ -216,6 +223,7 @@ body.gated{overflow:hidden}
  <p class="sum" id="sum">Načítám kalendář…</p>
  <p class="note hide" id="note"></p>
  <section class="news hide" id="news" aria-live="polite"><h3>Co je nového <span class="cnt" id="ncnt"></span></h3><ul id="nlist"></ul><button class="btn sm" id="seenBtn">Mám přečteno</button></section>
+ <section class="news next hide" id="soon"><h3>Příště se uvidíte</h3><ul id="nxlist"></ul></section>
 </header>
 <main>
  <section class="ask hide" id="ask" aria-live="polite"></section>
@@ -224,7 +232,7 @@ body.gated{overflow:hidden}
   <div class="grid" id="grid"></div>
   <div class="legend"><span><i class="sw ok"></i>Domluveno, jsou spolu</span><span><i class="sw o"></i>Čeká na babi</span><span><i class="sw b"></i>Babi má svůj program</span><span class="nb"><i class="sw"></i>Volno</span><span><i class="sw aw"></i>Rodina má program</span><span class="nb"><i class="sw we"></i>Víkend</span><span class="nb"><i class="sw hol"></i>★ Státní svátek</span></div>
   <p class="lock">🔒 Zápisy jsou zašifrované rodinným heslem.</p>
-  <div class="row more"><button class="btn link" id="todayBtn">Dnes</button><button class="btn link nb" id="copyBtn">Zkopírovat přehled týdne</button><button class="btn link nb" id="setBtn">Nastavení rodiny</button></div>
+  <div class="row more"><button class="btn link" id="todayBtn">Dnes</button><button class="btn link nb hide" id="setBtn">Nastavení rodiny</button></div>
  </section>
  <section class="list" aria-label="Nadcházející dny">
   <h2 id="ltitle">Nadcházející dny</h2>
@@ -236,11 +244,13 @@ body.gated{overflow:hidden}
 
 <dialog id="dlg"><form class="dlg" id="f">
  <h2 id="fh">Nový záznam</h2>
- <div class="seg tri" role="radiogroup" aria-label="Typ"><label><input type="radio" name="type" value="need">Čas s babi</label><label><input type="radio" name="type" value="block">Babi má program</label><label><input type="radio" name="type" value="away">Jsme pryč</label></div>
+ <div class="seg tri" role="radiogroup" aria-label="Typ"><label><input type="radio" name="type" value="need">Čas s babi</label><label class="opt-block"><input type="radio" name="type" value="block">Babi má program</label><label><input type="radio" name="type" value="away">Jsme pryč</label></div>
  <div class="two"><label>Den <input type="date" name="date" required></label><label class="onlyb">Až do (včetně) <input type="date" name="end"></label></div>
  <label class="chk"><input type="checkbox" name="allDay"> Celý den</label>
  <div class="two times"><label>Od <input type="time" name="from" value="08:00"></label><label>Do <input type="time" name="to" value="16:00"></label></div>
  <fieldset class="onlyk"><legend id="klg">Kdo přijde</legend><div class="kids" id="kidsBox"></div></fieldset>
+ <div class="onlyn"><label class="chk"><input type="checkbox" name="rep"> Opakovat každý týden</label></div>
+ <label class="onlyr">Opakovat do (včetně) <input type="date" name="until"></label>
  <fieldset class="onlyn"><legend>Stav</legend><div class="seg three"><label><input type="radio" name="status" value="open">Čeká</label><label><input type="radio" name="status" value="ok">Domluveno</label><label><input type="radio" name="status" value="no">Nevyjde</label></div></fieldset>
  <label class="whorow">Zadává <select name="who" id="whoSel"></select></label>
  <label>Poznámka <textarea name="note" rows="2" maxlength="300" placeholder="Např. vyzvednout ze školky v 15:30, jdou spolu péct"></textarea></label>
